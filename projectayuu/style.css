@@ -1,0 +1,78 @@
+body {
+  background: linear-gradient(135deg, #fdf6e3 0%, #fad0c4 100%);
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.card {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 36px 28px;
+  border-radius: 24px;
+  box-shadow: 0 8px 30px rgba(31, 38, 135, 0.19);
+  color: #402323;
+  max-width: 560px;
+  border: 1.6px solid #f5cac3;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 2.3em;
+  color: #fc5185;
+  margin-bottom: 18px;
+  text-shadow: 0 1px 6px rgba(250, 138, 138, 0.13);
+}
+
+.message {
+  font-size: 1.06em;
+  margin: 18px 0 10px 0;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+}
+
+.highlight {
+  color: #36cfc9;
+  font-weight: bold;
+  text-shadow: 0 0 2px #a1e3e0;
+}
+
+.from {
+  display: block;
+  margin-top: 10px;
+  color: #8d6e63;
+  font-style: italic;
+}
+
+button {
+  margin-top: 28px;
+  background-color: #fc5185;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 22px;
+  padding: 12px 30px;
+  font-size: 18px;
+  box-shadow: 0 4px 12px #fa9595ad;
+  cursor: pointer;
+  transition: 0.3s background;
+}
+
+button:hover {
+  background-color: #fa9c9c;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 1;
+}

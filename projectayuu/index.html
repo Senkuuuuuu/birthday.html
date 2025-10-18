@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HAPPIEST BIRTHDAY CHINUPIEE!!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+  /* Body and base styles */
+  body, html {
+    margin: 0; padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+    background: radial-gradient(circle at top left, #ffd6e8, #ff80aa);
+    font-family: 'Arial', sans-serif;
+    color: #5d1a3e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 2rem;
+    user-select: none;
+  }
+
+  /* Glowing heading */
+  h1.glow {
+    font-family: 'Pacifico', cursive;
+    font-size: 3.5rem;
+    color: #ff1a75;
+    text-align: center;
+    text-shadow:
+      0 0 8px #ff66b3,
+      0 0 15px #ff66b3,
+      0 0 20px #ff4d94,
+      0 0 35px #ff66b3,
+      0 0 40px #ff1a75;
+    animation: pulseGlow 3s infinite alternate;
+    margin-bottom: 1rem;
+  }
+  @keyframes pulseGlow {
+    0% {
+      text-shadow:
+        0 0 8px #ff66b3,
+        0 0 15px #ff66b3,
+        0 0 20px #ff4d94,
+        0 0 35px #ff66b3,
+        0 0 40px #ff1a75;
+    }
+    100% {
+      text-shadow:
+        0 0 20px #ff99cc,
+        0 0 30px #ff99cc,
+        0 0 40px #ff7ab8,
+        0 0 55px #ff99cc,
+        0 0 60px #ff4d94;
+    }
+  }
+
+  /* Balloon container styling - fixed to window bottom */
+  .balloon {
+    position: fixed;
+    bottom: -150px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0.9;
+    filter: drop-shadow(0 0 8px #ff3399);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    width: 2px;
+    height: 40px;
+    background: #b30059;
+    transform: translateX(-50%);
+  }
+
+  /* Balloon base size */
+  .balloon {
+    width: 60px;
+    height: 80px;
+  }
+
+  /* Balloon colors */
+  .balloon-1 {
+    background: radial-gradient(circle at 30% 30%, #ff4d94, #b30059);
+  }
+  .balloon-2 {
+    background: radial-gradient(circle at 30% 30%, #ff99cc, #cc3377);
+  }
+  .balloon-3 {
+    background: radial-gradient(circle at 30% 30%, #ff66b3, #ff3385);
+  }
+  .balloon-4 {
+    background: radial-gradient(circle at 30% 30%, #ff80aa, #cc2970);
+  }
+  .balloon-5 {
+    background: radial-gradient(circle at 30% 30%, #ff3385, #990044);
+  }
+
+  /* Balloon animations - slow vertical float with gentle sway */
+  @keyframes floatUp1 {
+    0% { transform: translateX(0) translateY(0) rotate(0deg);}
+    50% { transform: translateX(25px) translateY(-250px) rotate(15deg);}
+    100% { transform: translateX(0) translateY(-500px) rotate(0deg);}
+  }
+  @keyframes floatUp2 {
+    0% { transform: translateX(0) translateY(0) rotate(0deg);}
+    50% { transform: translateX(-20px) translateY(-300px) rotate(-15deg);}
+    100% { transform: translateX(0) translateY(-600px) rotate(0deg);}
+  }
+  @keyframes floatUp3 {
+    0% { transform: translateX(0) translateY(0) rotate(0deg);}
+    50% { transform: translateX(15px) translateY(-280px) rotate(10deg);}
+    100% { transform: translateX(0) translateY(-560px) rotate(0deg);}
+  }
+
+  /* Confetti shapes and colors */
+  .confetti {
+    position: fixed;
+    opacity: 0.9;
+    animation-name: confettiFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    border-radius: 3px;
+  }
+  .confetti.circle {
+    border-radius: 50%;
+  }
+  .confetti-white { background-color: #fff; }
+  .confetti-pink { background-color: #ff4d94; }
+  .confetti-red { background-color: #ff1933; }
+  .confetti-yellow { background-color: #ffe066; }
+
+  @keyframes confettiFall {
+    0% {
+      transform: translateY(-20px) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: fixed;
+    background-color: #ff4d94;
+    filter: drop-shadow(0 0 8px #ff1a75);
+    clip-path: polygon(
+      50% 0%,
+      61% 11%,
+      68% 23%,
+      70% 38%,
+      63% 55%,
+      50% 70%,
+      37% 55%,
+      30% 38%,
+      32% 23%,
+      39% 11%
+    );
+    opacity: 0.9;
+    animation: floatHeart 4s linear infinite;
+  }
+
+  @keyframes floatHeart {
+    0% {
+      transform: translateY(100vh) scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-10vh) scale(1.4) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Message container */
+  .message {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    max-width: 600px;
+    padding: 30px 30px 40px 30px;
+    font-size: 1.2rem;
+    color: #6a1b47;
+    box-shadow: 0 0 25px rgba(255, 77, 148, 0.7);
+    line-height: 1.55;
+    user-select: text;
+    cursor: default;
+    position: relative;
+    z-index: 999;
+  }
+
+  /* Fade-in slide-up animation for messages */
+  .message p {
+    opacity: 0;
+    transform: translateY(30px);
+    animation-fill-mode: forwards;
+  }
+  .message p:nth-child(1) {
+    animation: fadeSlideUp 1.2s ease forwards;
+    animation-delay: 1.2s;
+  }
+  .message p:nth-child(2) {
+    animation: fadeSlideUp 1.2s ease forwards;
+    animation-delay: 3s;
+  }
+  .message p:nth-child(3) {
+    animation: fadeSlideUp 1.2s ease forwards;
+    animation-delay: 4.8s;
+  }
+  .message p:nth-child(4) {
+    animation: fadeSlideUp 1.2s ease forwards;
+    animation-delay: 6.6s;
+  }
+  .message p:nth-child(5) {
+    animation: fadeSlideUp 1.2s ease forwards;
+    animation-delay: 8.4s;
+  }
+  .message p:nth-child(6) {
+    animation: fadeSlideUp 1.2s ease forwards;
+    animation-delay: 10.2s;
+  }
+
+  /* Signature special styling */
+  .signature {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.7rem;
+    color: #ff3366;
+    margin-top: 30px;
+    opacity: 0;
+    animation: pulseSignature 3s ease infinite alternate;
+    animation-delay: 12s;
+    animation-fill-mode: forwards;
+    user-select: none;
+  }
+
+  /* Fade and slide animation */
+  @keyframes fadeSlideUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Signature pulse */
+  @keyframes pulseSignature {
+    0% {
+      color: #ff3366;
+      text-shadow: 0 0 10px #ff6699;
+    }
+    100% {
+      color: #ff1a75;
+      text-shadow: 0 0 25px #ff3399;
+    }
+  }
+
+  /* Sparkle effect on message text on hover */
+  .message:hover {
+    animation: sparkle 2s infinite;
+  }
+  @keyframes sparkle {
+    0%, 100% {
+      text-shadow:
+        0 0 5px #ff3366,
+        0 0 10px #ff66b3,
+        0 0 15px #ff80aa,
+        0 0 20px #ff3385;
+    }
+    50% {
+      text-shadow:
+        0 0 15px #ff3366,
+        0 0 20px #ff66b3,
+        0 0 25px #ff80aa,
+        0 0 30px #ff3385;
+    }
+  }
+
+  /* Hide scrollbars for clean look */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="glow">HAPPIEST BIRTHDAY CHINUPIEE!!</h1>
+
+<div class="message" title="Birthday message for Chinupiee">
+  <p>First of all I wish ki [translate:<em>in this special day of yours all your wishes come true and God may bless you!!</em>] I wanted u to know that ki ever since I started talking to u my heart feels light and there's always a feeling of calmness everywhere. I was the guy who was never sure of anything but idk how iam so sure about u that we will be together in our future...</p>
+  <p>My love for u is increasing dailyy I trulyy manifest everyday about your happiness and safety and also uss to be together...idk kaise apne saare feelings ko words mei express kru but iam sure ki mei jitni bhi koshish krlu i won't be able to find those words which can truly express my feelings they are far greater than any words ..I will try my best to show all that in my actions...</p>
+  <p>11th October was the day when we actually started talking from that day I always felt very amazing while thinking of you.</p>
+  <p>you know what chinupie I really want u to be my wifee!!! I will take care of u more than anything for sure!! I wish you grow very brightly in our future... I wish you get success in everything..... I wish we get married one day...</p>
+  <p>I wish this month and upcomming months and years would bring fortune to your life.... I wish you heal from everything.... I wish so hard that we could overcome our downs...I'll be with youu till the last breath of my life!! I'll be there to get on your nerves everytime.. I'll be there to irritate you everyday... I'll be there to take care of you..... I'll be there to guide and support youu... I'LL BE THERE TO LOVE YOU EVERY SINGLE DAYY, MY LOVE!!!!</p>
+  <p>Another Year, Another Reason To Fall For You , Again—HAPPY BIRTHDAY MY BABYYY! at last write with lots of love from ayuu</p>
+
+  <p class="signature">Lots of love from <em>ayuu</em> ♥︎</p>
+</div>
+
+<script>
+  // Helper: shade color for balloon gradient
+  function shadeColor(color, percent) {
+    let f=parseInt(color.slice(1),16),
+        t=percent<0?0:255,
+        p=Math.abs(percent)/100,
+        R=f>>16,
+        G=f>>8&0x00FF,
+        B=f&0x0000FF;
+    return "#" + (0x1000000 + (Math.round((t-R)*p)+R)*0x10000 + (Math.round((t-G)*p)+G)*0x100 + (Math.round((t-B)*p)+B)).toString(16).slice(1);
+  }
+  // Helper: choose random array element
+  function randomChoice(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  // Create floating balloons with colors and animations
+  const balloonColors = ['#ff4d94', '#ff99cc', '#ff66b3', '#ff80aa', '#ff3385'];
+  const balloonClasses = ['balloon-1', 'balloon-2', 'balloon-3', 'balloon-4', 'balloon-5'];
+  const balloonAnims = ['floatUp1', 'floatUp2', 'floatUp3'];
+  const balloonCount = 17;
+
+  for(let i = 0; i < balloonCount; i++){
+    const balloon = document.createElement('div');
+    balloon.classList.add('balloon');
+    balloon.classList.add(balloonClasses[i % balloonClasses.length]);
+    balloon.style.left = `${Math.random() * 95}vw`;
+    balloon.style.width = `${50 + Math.random() * 30}px`;
+    balloon.style.height = `${70 + Math.random() * 40}px`;
+    balloon.style.animationName = balloonAnims[i % balloonAnims.length];
+    balloon.style.animationDuration = `${8 + Math.random() * 7}s`;
+    balloon.style.animationDelay = `${Math.random() * 7}s`;
+    document.body.appendChild(balloon);
+  }
+
+  // Confetti setup
+  const confettiColors = ['confetti-white', 'confetti-pink', 'confetti-yellow', 'confetti-red'];
+  const confettiCount = 80;
+
+  for(let i = 0; i < confettiCount; i++){
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.classList.add(randomChoice(confettiColors));
+    confetti.classList.add(Math.random() < 0.5 ? 'circle' : '');
+    confetti.style.left = `${Math.random() * 100}vw`;
+    confetti.style.top = `${Math.random() * -100}vh`;
+    const size = 5 + Math.random() * 6;
+    confetti.style.width = `${size}px`;
+    confetti.style.height = `${size}px`;
+    confetti.style.animationDuration = `${5 + Math.random() * 6}s`;
+    confetti.style.animationDelay = `${Math.random() * 6}s`;
+    document.body.appendChild(confetti);
+  }
+
+  // Floating hearts creation at intervals
+  function createHeart(){
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = `${Math.random() * 100}vw`;
+    const size = 15 + Math.random() * 15;
+    heart.style.width = `${size}px`;
+    heart.style.height = `${size}px`;
+    heart.style.animationDuration = `${4 + Math.random() * 3}s`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+  setInterval(createHeart, 600);
+
+</script>
+
+</body>
+</html>
